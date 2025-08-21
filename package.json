@@ -1,0 +1,34 @@
+{
+  "name": "pfcmap",
+  "version": "1.0.0",
+  "description": "飲食店のメニューに含まれるPFCバランス（タンパク質・脂質・炭水化物）を確認できるアプリケーション。",
+  "main": "index.js",
+  "scripts": {
+    "dev:mobile": "cd mobile-app && npm run start",
+    "dev:admin": "cd admin-panel && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "install:all": "npm install && cd mobile-app && npm install && cd ../admin-panel && npm install && cd ../backend && npm install",
+    "build:all": "cd mobile-app && npm run build && cd ../admin-panel && npm run build && cd ../backend && npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "pfc",
+    "nutrition",
+    "restaurant",
+    "map",
+    "react-native",
+    "nextjs",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "workspaces": [
+    "mobile-app",
+    "admin-panel",
+    "backend"
+  ],
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
