@@ -26,13 +26,54 @@ router.get('/', async (req, res) => {
         menus: [
           {
             id: '1',
+            restaurantId: '1',
             name: 'アボカドサラダ',
+            description: '新鮮なアボカドとベビーリーフを使用したヘルシーサラダ',
             price: 680,
             protein: 8.5,
             fat: 15.2,
             carbohydrate: 12.8,
             calories: 245,
-            isAvailable: true
+            category: 'サラダ',
+            allergens: ['なし'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: '2',
+            restaurantId: '1',
+            name: 'サーモングリル',
+            description: 'オメガ3脂肪酸が豊富なサーモンをシンプルにグリル',
+            price: 1200,
+            protein: 38.5,
+            fat: 12.8,
+            carbohydrate: 1.2,
+            calories: 280,
+            category: 'メイン',
+            allergens: ['魚'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: '3',
+            restaurantId: '1',
+            name: 'キヌアサラダ',
+            description: 'スーパーフードのキヌアと野菜のサラダ',
+            price: 580,
+            protein: 12.3,
+            fat: 8.9,
+            carbohydrate: 28.5,
+            calories: 220,
+            category: 'サラダ',
+            allergens: ['なし'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
           }
         ]
       },
@@ -50,14 +91,55 @@ router.get('/', async (req, res) => {
         updatedAt: new Date().toISOString(),
         menus: [
           {
-            id: '2',
+            id: '3',
+            restaurantId: '2',
             name: '鶏胸肉のグリル',
+            description: '低脂質・高タンパク質の鶏胸肉をシンプルにグリル',
             price: 780,
             protein: 45.2,
             fat: 3.8,
             carbohydrate: 2.1,
             calories: 225,
-            isAvailable: true
+            category: 'メイン',
+            allergens: ['鶏肉'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: '4',
+            restaurantId: '2',
+            name: 'プロテインシェイク',
+            description: 'ホエイプロテインとバナナを使用した栄養補給ドリンク',
+            price: 580,
+            protein: 32.5,
+            fat: 2.1,
+            carbohydrate: 28.7,
+            calories: 265,
+            category: 'ドリンク',
+            allergens: ['乳'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: '7',
+            restaurantId: '2',
+            name: 'サーモンのグリル',
+            description: 'オメガ3脂肪酸が豊富なサーモンをシンプルにグリル',
+            price: 1200,
+            protein: 38.5,
+            fat: 12.8,
+            carbohydrate: 1.2,
+            calories: 280,
+            category: 'メイン',
+            allergens: ['魚'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
           }
         ]
       },
@@ -75,14 +157,55 @@ router.get('/', async (req, res) => {
         updatedAt: new Date().toISOString(),
         menus: [
           {
-            id: '3',
+            id: '5',
+            restaurantId: '3',
             name: '醤油ラーメン',
+            description: '本格的な醤油スープとチャーシュー、メンマの組み合わせ',
             price: 850,
             protein: 25.8,
             fat: 12.3,
             carbohydrate: 45.6,
             calories: 420,
-            isAvailable: true
+            category: 'ラーメン',
+            allergens: ['小麦', '豚肉', '大豆'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: '6',
+            restaurantId: '3',
+            name: '味噌ラーメン',
+            description: '濃厚な味噌スープと野菜たっぷりのヘルシーラーメン',
+            price: 880,
+            protein: 28.2,
+            fat: 14.1,
+            carbohydrate: 42.3,
+            calories: 445,
+            category: 'ラーメン',
+            allergens: ['小麦', '豚肉', '大豆'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop&crop=center',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          },
+          {
+            id: '8',
+            restaurantId: '3',
+            name: 'チャーシュー丼',
+            description: '柔らかいチャーシューと温泉卵の組み合わせ',
+            price: 680,
+            protein: 22.5,
+            fat: 8.9,
+            carbohydrate: 35.2,
+            calories: 320,
+            category: '丼物',
+            allergens: ['小麦', '豚肉', '卵'],
+            isAvailable: true,
+            imageUrl: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop&crop=top',
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
           }
         ]
       }
@@ -128,23 +251,37 @@ router.get('/:id', async (req, res) => {
       menus: [
         {
           id: '1',
+          restaurantId: '1',
           name: 'アボカドサラダ',
+          description: '新鮮なアボカドとベビーリーフを使用したヘルシーサラダ',
           price: 680,
           protein: 8.5,
           fat: 15.2,
           carbohydrate: 12.8,
           calories: 245,
-          isAvailable: true
+          category: 'サラダ',
+          allergens: ['なし'],
+          isAvailable: true,
+          imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         },
         {
           id: '2',
+          restaurantId: '1',
           name: 'キヌアボウル',
+          description: 'スーパーフードのキヌアと野菜を組み合わせた栄養満点ボウル',
           price: 980,
           protein: 18.3,
           fat: 8.7,
           carbohydrate: 45.2,
           calories: 320,
-          isAvailable: true
+          category: 'ボウル',
+          allergens: ['なし'],
+          isAvailable: true,
+          imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop&crop=center',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
         }
       ]
     };
@@ -158,6 +295,213 @@ router.get('/:id', async (req, res) => {
     res.status(500).json({
       success: false,
       error: 'レストラン詳細の取得に失敗しました'
+    });
+  }
+});
+
+// メニュー関連のAPIエンドポイント
+// 全メニュー取得
+router.get('/menus', async (req, res) => {
+  try {
+    const { restaurantId, category } = req.query;
+    
+    // ダミーメニューデータ
+    const menus = [
+      {
+        id: '1',
+        restaurantId: '1',
+        name: 'アボカドサラダ',
+        description: '新鮮なアボカドとベビーリーフを使用したヘルシーサラダ',
+        price: 680,
+        protein: 8.5,
+        fat: 15.2,
+        carbohydrate: 12.8,
+        calories: 245,
+        category: 'サラダ',
+        allergens: ['なし'],
+        isAvailable: true,
+        imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '2',
+        restaurantId: '1',
+        name: 'キヌアボウル',
+        description: 'スーパーフードのキヌアと野菜を組み合わせた栄養満点ボウル',
+        price: 980,
+        protein: 18.3,
+        fat: 8.7,
+        carbohydrate: 45.2,
+        calories: 320,
+        category: 'ボウル',
+        allergens: ['なし'],
+        isAvailable: true,
+        imageUrl: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop&crop=center',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '3',
+        restaurantId: '2',
+        name: '鶏胸肉のグリル',
+        description: '低脂質・高タンパク質の鶏胸肉をシンプルにグリル',
+        price: 780,
+        protein: 45.2,
+        fat: 3.8,
+        carbohydrate: 2.1,
+        calories: 225,
+        category: 'メイン',
+        allergens: ['鶏肉'],
+        isAvailable: true,
+        imageUrl: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400&h=300&fit=crop',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '4',
+        restaurantId: '2',
+        name: 'プロテインシェイク',
+        description: 'ホエイプロテインとバナナを使用した栄養補給ドリンク',
+        price: 580,
+        protein: 32.5,
+        fat: 2.1,
+        carbohydrate: 28.7,
+        calories: 265,
+        category: 'ドリンク',
+        allergens: ['乳'],
+        isAvailable: true,
+        imageUrl: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=400&h=300&fit=crop',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '5',
+        restaurantId: '3',
+        name: '醤油ラーメン',
+        description: '本格的な醤油スープとチャーシュー、メンマの組み合わせ',
+        price: 850,
+        protein: 25.8,
+        fat: 12.3,
+        carbohydrate: 45.6,
+        calories: 420,
+        category: 'ラーメン',
+        allergens: ['小麦', '豚肉', '大豆'],
+        isAvailable: true,
+        imageUrl: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '6',
+        restaurantId: '3',
+        name: '味噌ラーメン',
+        description: '濃厚な味噌スープと野菜たっぷりのヘルシーラーメン',
+        price: 880,
+        protein: 28.2,
+        fat: 14.1,
+        carbohydrate: 42.3,
+        calories: 445,
+        category: 'ラーメン',
+        allergens: ['小麦', '豚肉', '大豆'],
+        isAvailable: true,
+        imageUrl: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&h=300&fit=crop&crop=center',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      }
+    ];
+
+    let filteredMenus = menus;
+    
+    if (restaurantId) {
+      filteredMenus = menus.filter(m => m.restaurantId === restaurantId);
+    }
+    
+    if (category) {
+      filteredMenus = filteredMenus.filter(m => m.category === category);
+    }
+
+    res.json({
+      success: true,
+      data: filteredMenus,
+      count: filteredMenus.length
+    });
+  } catch (error) {
+    console.error('メニュー取得エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニュー情報の取得に失敗しました'
+    });
+  }
+});
+
+// メニュー作成
+router.post('/menus', async (req, res) => {
+  try {
+    const menuData = req.body;
+    
+    // 新しいメニューIDを生成
+    const newMenu = {
+      id: Date.now().toString(),
+      ...menuData,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    res.status(201).json({
+      success: true,
+      data: newMenu,
+      message: 'メニューが正常に作成されました'
+    });
+  } catch (error) {
+    console.error('メニュー作成エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニューの作成に失敗しました'
+    });
+  }
+});
+
+// メニュー更新
+router.put('/menus/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const updateData = req.body;
+    
+    const updatedMenu = {
+      ...updateData,
+      id,
+      updatedAt: new Date().toISOString()
+    };
+
+    res.json({
+      success: true,
+      data: updatedMenu,
+      message: 'メニューが正常に更新されました'
+    });
+  } catch (error) {
+    console.error('メニュー更新エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニューの更新に失敗しました'
+    });
+  }
+});
+
+// メニュー削除
+router.delete('/menus/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    res.json({
+      success: true,
+      message: 'メニューが正常に削除されました'
+    });
+  } catch (error) {
+    console.error('メニュー削除エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニューの削除に失敗しました'
     });
   }
 });

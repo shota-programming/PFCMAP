@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const path = require('path');
 require('dotenv').config();
 
 // 一時的にデータベース関連をコメントアウト
@@ -13,6 +14,7 @@ const restaurantsRouter = require('./routes/restaurants');
 const menusRouter = require('./routes/menus');
 const favoritesRouter = require('./routes/favorites');
 const adminRouter = require('./routes/admin');
+const uploadRouter = require('./routes/upload');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -35,6 +37,9 @@ app.use(morgan('combined'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// 静的ファイル配信（アップロードされた画像用）
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
 // 基本ルート
 app.get('/', (req, res) => {
   res.json({ 
@@ -44,7 +49,8 @@ app.get('/', (req, res) => {
       restaurants: '/api/restaurants',
       menus: '/api/menus',
       favorites: '/api/favorites',
-      admin: '/api/admin'
+      admin: '/api/admin',
+      upload: '/api/upload'
     }
   });
 });
@@ -62,6 +68,7 @@ app.get('/health', (req, res) => {
 app.use('/api/restaurants', restaurantsRouter);
 app.use('/api/menus', menusRouter);
 app.use('/api/favorites', favoritesRouter);
+app.use('/api/upload', uploadRouter);
 
 // 管理者用ルート（一時的に認証を無効化）
 app.use('/api/admin', adminRouter);
@@ -99,6 +106,7 @@ const startServer = async () => {
       console.log(`🖥️  アドミン画面用エンドポイント: http://localhost:${PORT}`);
       console.log(`🔗 API ドキュメント: http://localhost:${PORT}/`);
       console.log(`💚 ヘルスチェック: http://localhost:${PORT}/health`);
+      console.log(`📸 画像アップロード: http://localhost:${PORT}/api/upload`);
       console.log(`⚠️  データベース接続は一時的に無効化されています`);
     });
   } catch (error) {
