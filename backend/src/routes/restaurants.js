@@ -86,6 +86,7 @@ router.get('/', async (req, res) => {
         longitude: 139.700258,
         category: 'yakiniku',
         phone: '03-2345-6789',
+        website: 'https://muscle-protein-cafe.com',
         isActive: true,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -152,6 +153,7 @@ router.get('/', async (req, res) => {
         longitude: 139.7967,
         category: 'ramen',
         phone: '03-3456-7890',
+        website: 'https://ramen-ichiban.com',
         isActive: true,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -492,6 +494,148 @@ router.put('/menus/:id', async (req, res) => {
 router.delete('/menus/:id', async (req, res) => {
   try {
     const { id } = req.params;
+
+    res.json({
+      success: true,
+      message: 'メニューが正常に削除されました'
+    });
+  } catch (error) {
+    console.error('メニュー削除エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニューの削除に失敗しました'
+    });
+  }
+});
+
+// レストラン別メニュー管理API
+// 特定レストランのメニュー一覧取得
+router.get('/:restaurantId/menus', async (req, res) => {
+  try {
+    const { restaurantId } = req.params;
+    
+    // ダミーメニューデータから該当レストランのメニューを取得
+    const allMenus = [
+      {
+        id: '1',
+        restaurantId: '1',
+        name: 'アボカドサラダ',
+        price: 680,
+        protein: 8.5,
+        fat: 15.2,
+        carbs: 12.8,
+        calories: 245,
+        image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop',
+        tags: ['ヘルシー', 'サラダ', 'ベジタリアン'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '2',
+        restaurantId: '1',
+        name: 'サーモングリル',
+        price: 1200,
+        protein: 38.5,
+        fat: 12.3,
+        carbs: 5.2,
+        calories: 285,
+        image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&h=300&fit=crop',
+        tags: ['高タンパク', 'オメガ3', 'ヘルシー'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      },
+      {
+        id: '3',
+        restaurantId: '2',
+        name: 'プロテインシェイク',
+        price: 580,
+        protein: 25.0,
+        fat: 3.2,
+        carbs: 15.8,
+        calories: 185,
+        image: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400&h=300&fit=crop',
+        tags: ['プロテイン', 'シェイク', 'トレーニング後'],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      }
+    ];
+
+    const restaurantMenus = allMenus.filter(menu => menu.restaurantId === restaurantId);
+
+    res.json({
+      success: true,
+      menus: restaurantMenus,
+      count: restaurantMenus.length
+    });
+  } catch (error) {
+    console.error('レストランメニュー取得エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニュー情報の取得に失敗しました'
+    });
+  }
+});
+
+// 特定レストランにメニュー追加
+router.post('/:restaurantId/menus', async (req, res) => {
+  try {
+    const { restaurantId } = req.params;
+    const menuData = req.body;
+    
+    // 新しいメニューIDを生成
+    const newMenu = {
+      id: Date.now().toString(),
+      restaurantId,
+      ...menuData,
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+
+    res.status(201).json({
+      success: true,
+      data: newMenu,
+      message: 'メニューが正常に作成されました'
+    });
+  } catch (error) {
+    console.error('メニュー作成エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニューの作成に失敗しました'
+    });
+  }
+});
+
+// 特定レストランのメニュー更新
+router.put('/:restaurantId/menus/:menuId', async (req, res) => {
+  try {
+    const { restaurantId, menuId } = req.params;
+    const updateData = req.body;
+    
+    const updatedMenu = {
+      ...updateData,
+      id: menuId,
+      restaurantId,
+      updatedAt: new Date().toISOString()
+    };
+
+    res.json({
+      success: true,
+      data: updatedMenu,
+      message: 'メニューが正常に更新されました'
+    });
+  } catch (error) {
+    console.error('メニュー更新エラー:', error);
+    res.status(500).json({
+      success: false,
+      error: 'メニューの更新に失敗しました'
+    });
+  }
+});
+
+// 特定レストランのメニュー削除
+router.delete('/:restaurantId/menus/:menuId', async (req, res) => {
+  try {
+    const { restaurantId, menuId } = req.params;
 
     res.json({
       success: true,

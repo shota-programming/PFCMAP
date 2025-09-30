@@ -43,7 +43,7 @@ const upload = multer({
 });
 
 // 画像アップロードエンドポイント
-router.post('/menu-image', upload.single('image'), (req, res) => {
+router.post('/', upload.single('image'), (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -52,18 +52,12 @@ router.post('/menu-image', upload.single('image'), (req, res) => {
       });
     }
 
-    // アップロードされたファイルの情報を返す
-    const fileInfo = {
-      filename: req.file.filename,
-      originalname: req.file.originalname,
-      mimetype: req.file.mimetype,
-      size: req.file.size,
-      url: `/api/upload/images/${req.file.filename}`
-    };
+    // アップロードされたファイルのURLを返す
+    const imageUrl = `http://localhost:3001/api/upload/images/${req.file.filename}`;
 
     res.json({
       success: true,
-      data: fileInfo,
+      url: imageUrl,
       message: '画像が正常にアップロードされました'
     });
   } catch (error) {

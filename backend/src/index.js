@@ -15,6 +15,7 @@ const menusRouter = require('./routes/menus');
 const favoritesRouter = require('./routes/favorites');
 const adminRouter = require('./routes/admin');
 const uploadRouter = require('./routes/upload');
+const authRouter = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -69,6 +70,7 @@ app.use('/api/restaurants', restaurantsRouter);
 app.use('/api/menus', menusRouter);
 app.use('/api/favorites', favoritesRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/auth', authRouter);
 
 // 管理者用ルート（一時的に認証を無効化）
 app.use('/api/admin', adminRouter);
